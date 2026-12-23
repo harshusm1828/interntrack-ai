@@ -1,0 +1,9 @@
+# Python / Backend
+backend/.venv/
+backend/__pycache__/
+backend/.env
+backend/chatbot.db
+
+# Node / Frontend
+frontend/node_modules/
+frontend/dist/

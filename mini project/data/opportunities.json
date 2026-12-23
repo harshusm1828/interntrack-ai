@@ -1,0 +1,139 @@
+[
+  {
+    "id": "opp-1",
+    "title": "Software Engineering Intern",
+    "company": "NexaCloud Labs",
+    "type": "Internship",
+    "mode": "Remote",
+    "location": "Bengaluru / Remote",
+    "stipend": "₹30,000 / month",
+    "duration": "6 Months",
+    "deadline": "2026-12-20",
+    "skills": [
+      "JavaScript",
+      "Node.js",
+      "React",
+      "SQL",
+      "Git"
+    ],
+    "description": "Build scalable REST APIs and modern React dashboards with our core platform engineering team."
+  },
+  {
+    "id": "opp-2",
+    "title": "AI / Machine Learning Intern",
+    "company": "VectorMind AI",
+    "type": "Internship",
+    "mode": "Hybrid",
+    "location": "Hyderabad",
+    "stipend": "₹35,000 / month",
+    "duration": "3 Months",
+    "deadline": "2026-12-25",
+    "skills": [
+      "Python",
+      "Machine Learning",
+      "Pandas",
+      "Scikit-learn",
+      "SQL"
+    ],
+    "description": "Work on NLP classification pipelines, feature engineering, and model evaluation metrics."
+  },
+  {
+    "id": "opp-4",
+    "title": "Data Analyst Intern",
+    "company": "FinPulse Analytics",
+    "type": "Internship",
+    "mode": "On-site",
+    "location": "Mumbai",
+    "stipend": "₹25,000 / month",
+    "duration": "4 Months",
+    "deadline": "2026-12-18",
+    "skills": [
+      "SQL",
+      "Python",
+      "Excel",
+      "Power BI",
+      "Data Visualization"
+    ],
+    "description": "Analyze fintech user cohorts, build automated KPI reports, and uncover retention insights."
+  },
+  {
+    "id": "opp-5",
+    "title": "Backend Engineer (Junior)",
+    "company": "ScaleGrid Systems",
+    "type": "Full-Time",
+    "mode": "Hybrid",
+    "location": "Pune",
+    "stipend": "₹8.0 LPA",
+    "duration": "Full-Time",
+    "deadline": "2027-01-15",
+    "skills": [
+      "Java",
+      "Spring Boot",
+      "SQL",
+      "REST API",
+      "Docker",
+      "Git"
+    ],
+    "description": "Design microservices, optimize database queries, and maintain high-throughput backend APIs."
+  },
+  {
+    "id": "opp-6",
+    "title": "Full-Stack Web Intern",
+    "company": "CampusCart",
+    "type": "Internship",
+    "mode": "Remote",
+    "location": "Remote",
+    "stipend": "₹20,000 / month",
+    "duration": "3 Months",
+    "deadline": "2026-12-30",
+    "skills": [
+      "HTML",
+      "CSS",
+      "JavaScript",
+      "Node.js",
+      "MongoDB",
+      "Express"
+    ],
+    "description": "Develop student marketplace features end-to-end from UI components to Express routes."
+  },
+  {
+    "id": "opp-7",
+    "title": "Cloud & DevOps Intern",
+    "company": "SkyOps Technologies",
+    "type": "Internship",
+    "mode": "Hybrid",
+    "location": "Chennai",
+    "stipend": "₹28,000 / month",
+    "duration": "6 Months",
+    "deadline": "2027-01-05",
+    "skills": [
+      "Linux",
+      "Docker",
+      "AWS",
+      "Git",
+      "Python",
+      "CI/CD"
+    ],
+    "description": "Automate deployment pipelines, containerize services, and monitor cloud infrastructure."
+  },
+  {
+    "id": "opp-8",
+    "title": "Associate Software Engineer",
+    "company": "AetherTech Global",
+    "type": "Full-Time",
+    "mode": "On-site",
+    "location": "Bengaluru",
+    "stipend": "₹7.5 LPA",
+    "duration": "Full-Time",
+    "deadline": "2027-01-20",
+    "skills": [
+      "Python",
+      "JavaScript",
+      "SQL",
+      "Data Structures",
+      "Git",
+      "REST API"
+    ],
+    "description": "Join our graduate engineering rotational program building enterprise SaaS products."
+  }
+]

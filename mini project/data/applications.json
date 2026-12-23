@@ -1,0 +1,68 @@
+[
+  {
+    "id": "app-1796295051889",
+    "userId": "user-1796293360665",
+    "company": "AetherTech Global",
+    "role": "Associate Software Engineer",
+    "type": "Full-Time",
+    "status": "Applied",
+    "deadline": "2027-01-20",
+    "matchScore": 62,
+    "notes": "Matched via InternTrack AI (62%)"
+  },
+  {
+    "id": "app-1796295025156",
+    "userId": "user-1796293360665",
+    "company": "NexaCloud Labs",
+    "role": "Software Engineering Intern",
+    "type": "Internship",
+    "status": "Applied",
+    "deadline": "2026-12-20",
+    "matchScore": 78,
+    "notes": "Matched via InternTrack AI (78%)"
+  },
+  {
+    "id": "app-1796295022876",
+    "userId": "user-1796293360665",
+    "company": "NexaCloud Labs",
+    "role": "Software Engineering Intern",
+    "type": "Internship",
+    "status": "Applied",
+    "deadline": "2026-12-20",
+    "matchScore": 78,
+    "notes": "Matched via InternTrack AI (78%)"
+  },
+  {
+    "id": "app-1796021889181",
+    "userId": "user-student-1",
+    "company": "NexaCloud Labs",
+    "role": "Software Engineering Intern",
+    "type": "Internship",
+    "status": "Saved",
+    "deadline": "2026-12-20",
+    "matchScore": 78,
+    "notes": "Matched via InternTrack AI (78%)"
+  },
+  {
+    "id": "app-101",
+    "userId": "user-student-1",
+    "company": "NexaCloud Labs",
+    "role": "Software Engineering Intern",
+    "type": "Internship",
+    "status": "Interview",
+    "deadline": "2026-12-20",
+    "matchScore": 85,
+    "notes": "Completed online coding assessment; technical round scheduled next week."
+  },
+  {
+    "id": "app-102",
+    "userId": "user-student-1",
+    "company": "CampusCart",
+    "role": "Full-Stack Web Intern",
+    "type": "Internship",
+    "status": "Applied",
+    "deadline": "2026-12-30",
+    "matchScore": 78,
+    "notes": "Submitted portfolio link and GitHub projects."
+  }
+]

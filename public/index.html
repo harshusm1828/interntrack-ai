@@ -1,0 +1,818 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>InternTrack AI — Intelligent Internship and Placement Tracker</title>
+  <link rel="stylesheet" href="/styles.css?v=7" />
+</head>
+<body>
+  <!-- AUTHENTICATION PORTAL (Payoneer-inspired split dark/white card) -->
+  <section id="auth-screen" class="auth-screen">
+    <div class="pay-card">
+      <!-- Left Dark Showcase Panel -->
+      <div class="pay-left">
+        <p class="pay-top-note">Smart internship &amp; placement tracking — built for students.</p>
+
+        <div class="pay-hero-center">
+          <div class="pay-rings" aria-hidden="true"></div>
+          <h2 class="pay-hero-title">Manage<br />your career</h2>
+        </div>
+
+        <!-- Sleek Phone Preview Mockup -->
+        <div class="pay-phone-wrap" aria-hidden="true">
+          <div class="pay-phone">
+            <div class="pay-phone-notch"></div>
+            <div class="pay-phone-screen">
+              <div class="pay-phone-top">
+                <span>AI Match Score</span>
+                <strong>92.4%</strong>
+              </div>
+              <div class="pay-bars">
+                <span style="--h:42%"></span>
+                <span style="--h:65%"></span>
+                <span style="--h:52%"></span>
+                <span style="--h:80%"></span>
+                <span style="--h:60%"></span>
+                <span style="--h:92%"></span>
+                <span style="--h:74%"></span>
+              </div>
+              <div class="pay-mini-tiles">
+                <div><small>Applied</small><strong>14</strong></div>
+                <div><small>Interviews</small><strong>04</strong></div>
+                <div><small>ATS</small><strong>88</strong></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Right Crisp White Form Panel -->
+      <div class="pay-right">
+        <div class="pay-right-top">
+          <div class="pay-brand">
+            <span class="pay-ring-logo"></span>
+            <span>InternTrack AI</span>
+          </div>
+          <button type="button" class="pay-switch-top" id="pay-top-switch" data-auth-tab="register">
+            <span>👤</span> <span id="pay-top-switch-label">Sign Up</span>
+          </button>
+        </div>
+
+        <!-- Sign In View -->
+        <div id="auth-login-wrap" class="pay-form-wrap">
+          <h1 class="pay-heading">Sign In</h1>
+
+          <form id="login-form" class="pay-form">
+            <div class="pay-field">
+              <input type="email" id="login-email" required placeholder="Email Address" autocomplete="email" />
+            </div>
+            <div class="pay-field password-wrap">
+              <input type="password" id="login-password" required placeholder="Password" autocomplete="current-password" />
+              <button type="button" class="eye-btn" data-toggle-pw="login-password" aria-label="Toggle password">👁️</button>
+            </div>
+            <div class="pay-helper-row">
+              <label class="pay-remember">
+                <input type="checkbox" id="remember-email-cb" checked />
+                <span>Remember email</span>
+              </label>
+              <button type="button" class="pay-orange-link" data-auth-tab="register">Create student account?</button>
+            </div>
+            <div id="login-error" class="form-error hidden"></div>
+            <button type="submit" class="pay-btn-gradient">→ Sign In</button>
+          </form>
+        </div>
+
+        <!-- Create Account View -->
+        <div id="auth-register-wrap" class="pay-form-wrap hidden">
+          <h1 class="pay-heading">Sign Up</h1>
+
+          <form id="register-form" class="pay-form">
+            <div class="pay-row-2">
+              <div class="pay-field">
+                <input type="text" id="reg-first-name" required placeholder="First name" />
+              </div>
+              <div class="pay-field">
+                <input type="text" id="reg-last-name" placeholder="Last name" />
+              </div>
+            </div>
+            <div class="pay-field">
+              <input type="email" id="reg-email" required placeholder="Email Address" />
+            </div>
+            <div class="pay-row-2">
+              <div class="pay-field">
+                <input type="text" id="reg-branch" placeholder="Branch (e.g. CSE)" />
+              </div>
+              <div class="pay-field">
+                <select id="reg-year">
+                  <option value="1st Year">1st Year</option>
+                  <option value="2nd Year">2nd Year</option>
+                  <option value="3rd Year" selected>3rd Year</option>
+                  <option value="Final Year">Final Year</option>
+                </select>
+              </div>
+            </div>
+            <div class="pay-field password-wrap">
+              <input type="password" id="reg-password" required minlength="6" placeholder="Password (min 6 chars)" />
+              <button type="button" class="eye-btn" data-toggle-pw="reg-password" aria-label="Toggle password">👁️</button>
+            </div>
+            <div class="pay-helper-row">
+              <span class="muted-small">Private student account</span>
+              <button type="button" class="pay-orange-link" data-auth-tab="login">Already registered? Sign In</button>
+            </div>
+            <div id="register-error" class="form-error hidden"></div>
+            <button type="submit" class="pay-btn-gradient">→ Create Account</button>
+          </form>
+        </div>
+
+        <div class="pay-right-bottom">
+          <span>© 2026 InternTrack AI</span>
+          <div class="pay-demo-links">
+            <button type="button" class="pay-demo-btn" id="demo-student-btn">Student Demo</button>
+            <button type="button" class="pay-demo-btn" id="demo-admin-btn">Admin Demo</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- MAIN APPLICATION SHELL (Shown after sign in) -->
+  <div id="app-shell" class="app-shell hidden">
+    <!-- Sticky Black Top Navbar -->
+    <header class="tcs-navbar">
+      <div class="tcs-nav-inner">
+        <div class="tcs-brand">
+          <span class="tcs-logo-mark">IT</span>
+          <span class="tcs-wordmark">InternTrack AI</span>
+        </div>
+
+        <nav class="nav-links" aria-label="Main Navigation">
+          <button class="nav-btn active" data-view="dashboard">Dashboard</button>
+          <button class="nav-btn" data-view="matcher">AI Matcher</button>
+          <button class="nav-btn" data-view="resume">ATS Analyzer</button>
+          <button class="nav-btn" data-view="builder">Resume</button>
+          <button class="nav-btn" data-view="tracker">Tracker</button>
+          <button class="nav-btn" data-view="interview">Interview Prep</button>
+          <button class="nav-btn admin-only hidden" id="nav-admin-btn" data-view="admin">Admin Panel</button>
+        </nav>
+
+        <div class="tcs-user-cluster">
+          <div class="user-badge">
+            <span class="user-avatar" id="user-avatar">U</span>
+            <div class="user-meta">
+              <strong id="user-display-name">User</strong>
+              <span id="user-display-email">user@email.com</span>
+            </div>
+            <span class="role-pill" id="user-role-pill">STUDENT</span>
+          </div>
+          <button type="button" class="btn btn-pill-outline" id="logout-btn">Sign Out</button>
+        </div>
+      </div>
+    </header>
+
+    <!-- Dark Charcoal Page Header Band (TCS #1E2022 Band) -->
+    <section class="workspace-banner">
+      <div class="tcs-container workspace-banner-inner">
+        <div class="banner-text">
+          <h2 id="page-title">Dashboard Overview</h2>
+          <p id="page-subtitle">Manage internship &amp; placement applications, deadlines, resume analysis, and AI skill recommendations.</p>
+        </div>
+        <button class="btn btn-pill-white" id="quick-add-btn">+ Add Application</button>
+      </div>
+    </section>
+
+    <!-- Main Editorial Light Workspace -->
+    <main class="main-content tcs-container">
+      <!-- VIEW 1: DASHBOARD -->
+      <section id="view-dashboard" class="view active">
+        <div class="stats-grid">
+          <div class="stat-card">
+            <span class="stat-label">MY APPLICATIONS</span>
+            <strong class="stat-value" id="stat-total">0</strong>
+          </div>
+          <div class="stat-card">
+            <span class="stat-label">INTERVIEWS SCHEDULED</span>
+            <strong class="stat-value blue" id="stat-interviews">0</strong>
+          </div>
+          <div class="stat-card">
+            <span class="stat-label">OFFERS RECEIVED</span>
+            <strong class="stat-value green" id="stat-offers">0</strong>
+          </div>
+          <div class="stat-card">
+            <span class="stat-label">AVG AI MATCH SCORE</span>
+            <strong class="stat-value" id="stat-avg-match">0%</strong>
+          </div>
+        </div>
+
+        <div class="dashboard-grid">
+          <div class="card lavender">
+            <div class="card-header">
+              <h3>Upcoming Deadline Reminders</h3>
+              <button class="link-btn" data-jump="tracker">View Tracker →</button>
+            </div>
+            <div id="dashboard-deadlines" class="stack-list"></div>
+          </div>
+
+          <div class="card lavender">
+            <div class="card-header">
+              <h3>AI Skill Recommendations</h3>
+              <button class="link-btn" data-jump="matcher">Update Skills →</button>
+            </div>
+            <div id="dashboard-skill-recs" class="stack-list"></div>
+          </div>
+        </div>
+
+        <div class="dashboard-grid">
+          <div class="card">
+            <div class="card-header">
+              <h3>Top AI-Matched Opportunities</h3>
+              <button class="link-btn" data-jump="matcher">See all →</button>
+            </div>
+            <div id="dashboard-top-matches" class="stack-list"></div>
+          </div>
+
+          <div class="card">
+            <div class="card-header">
+              <h3>My Recent Applications</h3>
+              <button class="link-btn" data-jump="tracker">Manage →</button>
+            </div>
+            <div id="dashboard-recent-apps" class="stack-list"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- VIEW 2: AI JOB & INTERNSHIP MATCHER -->
+      <section id="view-matcher" class="view">
+        <div class="card lavender matcher-controls">
+          <h3>Your Skills &amp; Career Preferences</h3>
+          <div class="form-grid">
+            <div class="form-group">
+              <label for="skills-input">Your Skills (comma-separated)</label>
+              <input
+                type="text"
+                id="skills-input"
+                value="JavaScript, HTML, CSS, React, SQL, Git"
+                placeholder="e.g. Python, React, SQL, Node.js"
+              />
+            </div>
+            <div class="form-group">
+              <label for="target-role-input">Target Role</label>
+              <input
+                type="text"
+                id="target-role-input"
+                value="Software Developer Intern"
+                placeholder="e.g. Data Analyst, Frontend, Backend"
+              />
+            </div>
+            <div class="form-group">
+              <label for="filter-type">Opportunity Type</label>
+              <select id="filter-type">
+                <option value="All">All Types</option>
+                <option value="Internship">Internship Only</option>
+                <option value="Full-Time">Full-Time Only</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label for="filter-mode">Work Mode</label>
+              <select id="filter-mode">
+                <option value="All">All Modes</option>
+                <option value="Remote">Remote</option>
+                <option value="Hybrid">Hybrid</option>
+                <option value="On-site">On-site</option>
+              </select>
+            </div>
+          </div>
+          <div class="matcher-actions">
+            <div class="quick-tags">
+              <span>Quick Add:</span>
+              <button type="button" class="tag-btn" data-skill="Python">+ Python</button>
+              <button type="button" class="tag-btn" data-skill="Node.js">+ Node.js</button>
+              <button type="button" class="tag-btn" data-skill="Machine Learning">+ Machine Learning</button>
+              <button type="button" class="tag-btn" data-skill="Docker">+ Docker</button>
+              <button type="button" class="tag-btn" data-skill="Java">+ Java</button>
+            </div>
+            <button class="btn btn-dark" id="run-match-btn">Run AI Match</button>
+          </div>
+        </div>
+
+        <div id="opportunities-list" class="opportunities-grid"></div>
+      </section>
+
+      <!-- VIEW 3: ATS RESUME ANALYZER -->
+      <section id="view-resume" class="view">
+        <div class="resume-grid">
+          <div class="card">
+            <div class="card-header">
+              <h3>Paste Your Resume</h3>
+              <button type="button" class="link-btn" id="load-sample-resume">Load Sample Resume</button>
+            </div>
+            <div class="form-group">
+              <label for="resume-target-role">Compare Against Role (Optional)</label>
+              <select id="resume-target-role">
+                <option value="">General Tech Internship / Job</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label for="resume-textarea">Resume Text</label>
+              <textarea
+                id="resume-textarea"
+                rows="13"
+                placeholder="Paste your Education, Skills, Projects, and Experience here..."
+              ></textarea>
+            </div>
+            <button class="btn btn-dark" id="analyze-resume-btn">Analyze Resume with AI</button>
+          </div>
+
+          <div class="card lavender" id="resume-results-card">
+            <h3>ATS Analysis Report</h3>
+            <div id="resume-results-empty" class="empty-state">
+              Paste your resume on the left and click <strong>Analyze Resume with AI</strong> to get your ATS score, keyword gaps, and improvement tips.
+            </div>
+            <div id="resume-results-body" class="hidden">
+              <div class="ats-score-box">
+                <div class="ats-circle">
+                  <span id="ats-score-value">0</span>
+                  <small>/100</small>
+                </div>
+                <div>
+                  <h4>ATS Compatibility Score</h4>
+                  <p id="ats-word-count">0 words</p>
+                </div>
+              </div>
+
+              <div class="breakdown-grid">
+                <div class="mini-stat">
+                  <span>Sections</span>
+                  <strong id="bd-sections">0/4</strong>
+                </div>
+                <div class="mini-stat">
+                  <span>Action Verbs</span>
+                  <strong id="bd-verbs">0</strong>
+                </div>
+                <div class="mini-stat">
+                  <span>Metrics</span>
+                  <strong id="bd-metrics">0</strong>
+                </div>
+                <div class="mini-stat">
+                  <span>Keywords</span>
+                  <strong id="bd-keywords">0/0</strong>
+                </div>
+              </div>
+
+              <div class="keyword-section">
+                <h5>Matched Keywords</h5>
+                <div id="ats-matched-keywords" class="chip-row"></div>
+              </div>
+              <div class="keyword-section">
+                <h5>Missing Keywords</h5>
+                <div id="ats-missing-keywords" class="chip-row"></div>
+              </div>
+              <div class="keyword-section">
+                <h5>AI Suggestions</h5>
+                <ul id="ats-suggestions" class="suggestion-list"></ul>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- VIEW 3B: RESUME & CV BUILDER -->
+      <section id="view-builder" class="view">
+        <div class="card lavender builder-toolbar">
+          <div class="builder-toolbar-left">
+            <div class="prep-tabs" role="tablist">
+              <button type="button" class="prep-tab active" id="doc-mode-resume" data-doc-mode="resume">📄 Resume (1-Page)</button>
+              <button type="button" class="prep-tab" id="doc-mode-cv" data-doc-mode="cv">📚 Detailed CV</button>
+            </div>
+          </div>
+          <div class="builder-toolbar-actions">
+            <button type="button" class="btn btn-outline btn-sm" id="builder-sample-btn">Load Sample</button>
+            <button type="button" class="btn btn-outline btn-sm" id="builder-copy-btn">Copy Text</button>
+            <button type="button" class="btn btn-outline btn-sm" id="builder-ats-btn">Send to ATS Analyzer →</button>
+            <button type="button" class="btn btn-dark btn-sm" id="builder-print-btn">🖨️ Download PDF / Print</button>
+          </div>
+        </div>
+
+        <div class="builder-grid">
+          <!-- Left: Form Inputs -->
+          <div class="card builder-form-card">
+            <h3 style="margin-bottom:14px">Personal &amp; Academic Details</h3>
+            <div class="form-grid">
+              <div class="form-group">
+                <label for="cv-name">Full Name</label>
+                <input type="text" id="cv-name" placeholder="e.g. Aarav Sharma" />
+              </div>
+              <div class="form-group">
+                <label for="cv-headline">Headline / Target Role</label>
+                <input type="text" id="cv-headline" placeholder="e.g. Software Engineering Intern" />
+              </div>
+              <div class="form-group">
+                <label for="cv-email">Email</label>
+                <input type="email" id="cv-email" placeholder="aarav@college.edu" />
+              </div>
+              <div class="form-group">
+                <label for="cv-phone">Phone</label>
+                <input type="text" id="cv-phone" placeholder="+91 98765 43210" />
+              </div>
+              <div class="form-group">
+                <label for="cv-location">Location</label>
+                <input type="text" id="cv-location" placeholder="Bengaluru, India" />
+              </div>
+              <div class="form-group">
+                <label for="cv-links">LinkedIn / GitHub</label>
+                <input type="text" id="cv-links" placeholder="github.com/aarav | linkedin.com/in/aarav" />
+              </div>
+            </div>
+
+            <div class="form-group">
+              <label for="cv-summary">Career Summary / Objective</label>
+              <textarea id="cv-summary" rows="3" placeholder="Pre-final year Computer Science student skilled in full-stack development..."></textarea>
+            </div>
+
+            <h3 style="margin:16px 0 10px">Education</h3>
+            <div class="form-grid">
+              <div class="form-group">
+                <label for="cv-degree">Degree &amp; Branch</label>
+                <input type="text" id="cv-degree" placeholder="B.Tech in Computer Science" />
+              </div>
+              <div class="form-group">
+                <label for="cv-college">College / University</label>
+                <input type="text" id="cv-college" placeholder="ABC Institute of Technology" />
+              </div>
+              <div class="form-group">
+                <label for="cv-grad-year">Duration / Year</label>
+                <input type="text" id="cv-grad-year" placeholder="2023 – 2027" />
+              </div>
+              <div class="form-group">
+                <label for="cv-cgpa">CGPA / Percentage</label>
+                <input type="text" id="cv-cgpa" placeholder="8.8 / 10" />
+              </div>
+            </div>
+
+            <div class="form-group">
+              <label for="cv-skills">Technical Skills (comma-separated)</label>
+              <input type="text" id="cv-skills" placeholder="JavaScript, React, Node.js, Python, SQL, Git" />
+            </div>
+
+            <div class="card-header" style="margin-top:16px;margin-bottom:8px">
+              <h3>Projects</h3>
+              <button type="button" class="link-btn" id="add-project-btn">+ Add Project</button>
+            </div>
+            <div id="builder-projects-list" class="stack-list"></div>
+
+            <div class="card-header" style="margin-top:18px;margin-bottom:8px">
+              <h3>Experience / Internships</h3>
+              <button type="button" class="link-btn" id="add-exp-btn">+ Add Experience</button>
+            </div>
+            <div id="builder-exp-list" class="stack-list"></div>
+
+            <div class="form-group cv-only-field hidden" id="cv-certs-group" style="margin-top:16px">
+              <label for="cv-certs">Certifications, Publications &amp; Achievements (one per line)</label>
+              <textarea id="cv-certs" rows="3" placeholder="AWS Cloud Practitioner&#10;Winner, Smart India Hackathon 2026"></textarea>
+            </div>
+          </div>
+
+          <!-- Right: Live Paper Preview -->
+          <div class="builder-preview-wrap">
+            <article id="cv-paper" class="cv-paper">
+              <header class="cv-paper-header">
+                <h1 id="prev-name">Your Name</h1>
+                <p id="prev-headline" class="cv-paper-headline">Target Role / Student</p>
+                <p id="prev-contact" class="cv-paper-contact">email@college.edu • +91 00000 00000 • Location</p>
+              </header>
+
+              <section class="cv-sec" id="prev-summary-sec">
+                <h4>SUMMARY</h4>
+                <p id="prev-summary"></p>
+              </section>
+
+              <section class="cv-sec">
+                <h4>EDUCATION</h4>
+                <div class="cv-row-between">
+                  <strong id="prev-degree">Degree</strong>
+                  <span id="prev-grad-year">2023 – 2027</span>
+                </div>
+                <div class="cv-row-between muted-line">
+                  <span id="prev-college">Institution</span>
+                  <span id="prev-cgpa">CGPA</span>
+                </div>
+              </section>
+
+              <section class="cv-sec">
+                <h4>SKILLS</h4>
+                <p id="prev-skills"></p>
+              </section>
+
+              <section class="cv-sec" id="prev-exp-sec">
+                <h4>EXPERIENCE</h4>
+                <div id="prev-exp-list"></div>
+              </section>
+
+              <section class="cv-sec" id="prev-proj-sec">
+                <h4>PROJECTS</h4>
+                <div id="prev-proj-list"></div>
+              </section>
+
+              <section class="cv-sec hidden" id="prev-certs-sec">
+                <h4>CERTIFICATIONS &amp; ACHIEVEMENTS</h4>
+                <ul id="prev-certs-list"></ul>
+              </section>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- VIEW 4: APPLICATION TRACKER -->
+      <section id="view-tracker" class="view">
+        <div class="card lavender">
+          <div class="card-header">
+            <h3>Add New Application</h3>
+          </div>
+          <form id="add-app-form" class="form-grid">
+            <div class="form-group">
+              <label for="app-company">Company *</label>
+              <input type="text" id="app-company" required placeholder="e.g. TCS" />
+            </div>
+            <div class="form-group">
+              <label for="app-role">Role *</label>
+              <input type="text" id="app-role" required placeholder="e.g. Research Intern" />
+            </div>
+            <div class="form-group">
+              <label for="app-type">Type</label>
+              <select id="app-type">
+                <option value="Internship">Internship</option>
+                <option value="Full-Time">Full-Time</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label for="app-status">Status</label>
+              <select id="app-status">
+                <option value="Saved">Saved</option>
+                <option value="Applied" selected>Applied</option>
+                <option value="Interview">Interview</option>
+                <option value="Offer">Offer</option>
+                <option value="Rejected">Rejected</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label for="app-deadline">Deadline</label>
+              <input type="date" id="app-deadline" />
+            </div>
+            <div class="form-group">
+              <label for="app-notes">Notes</label>
+              <input type="text" id="app-notes" placeholder="Referral, OA link, or prep notes" />
+            </div>
+            <div class="form-group form-submit-wrap">
+              <button type="submit" class="btn btn-dark">Save Application</button>
+            </div>
+          </form>
+        </div>
+
+        <div class="card">
+          <div class="card-header">
+            <h3>My Private Tracked Applications</h3>
+            <select id="tracker-filter-status" class="compact-select">
+              <option value="All">All Statuses</option>
+              <option value="Saved">Saved</option>
+              <option value="Applied">Applied</option>
+              <option value="Interview">Interview</option>
+              <option value="Offer">Offer</option>
+              <option value="Rejected">Rejected</option>
+            </select>
+          </div>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Company</th>
+                  <th>Role</th>
+                  <th>Type</th>
+                  <th>Match</th>
+                  <th>Status</th>
+                  <th>Deadline</th>
+                  <th>Notes</th>
+                  <th>Action</th>
+                </tr>
+              </thead>
+              <tbody id="applications-tbody"></tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- VIEW 5: INTERVIEW PREP AI -->
+      <section id="view-interview" class="view">
+        <div class="card">
+          <div class="card-header">
+            <div>
+              <h3>AI Interview Prep &amp; Quiz Coach</h3>
+              <p class="muted" style="margin:4px 0 0">Choose a topic to practice interview Q&amp;As or test yourself with interactive MCQ quizzes.</p>
+            </div>
+            <select id="interview-track-select" class="compact-select">
+              <option value="fullstack">Full-Stack &amp; Web Dev</option>
+              <option value="ai_data">AI, ML &amp; Data Science</option>
+              <option value="dsa">Data Structures &amp; Algorithms</option>
+              <option value="dbms_sql">DBMS, SQL &amp; System Design</option>
+              <option value="cloud_devops">Cloud, Git &amp; DevOps</option>
+              <option value="behavioral">HR &amp; Behavioral (STAR)</option>
+            </select>
+          </div>
+
+          <div class="prep-mode-bar">
+            <div class="prep-tabs" role="tablist">
+              <button type="button" class="prep-tab active" id="prep-tab-qa" data-prep-mode="qa">💬 Interview Q&amp;A</button>
+              <button type="button" class="prep-tab" id="prep-tab-quiz" data-prep-mode="quiz">📝 Practice Quiz (MCQ)</button>
+            </div>
+            <div id="quiz-score-pill" class="chip matched hidden">Score: 0 / 0</div>
+          </div>
+
+          <!-- Interview Q&A Panel -->
+          <div id="interview-questions-list" class="stack-list"></div>
+
+          <!-- Interactive Quiz Panel -->
+          <div id="interview-quiz-panel" class="hidden">
+            <div id="interview-quiz-list" class="stack-list"></div>
+            <div class="quiz-actions">
+              <button type="button" class="btn btn-dark" id="submit-quiz-btn">Submit Quiz &amp; Check Answers</button>
+              <button type="button" class="btn btn-outline hidden" id="retake-quiz-btn">Retake Quiz</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="card lavender">
+          <div class="card-header">
+            <h3>🤖 Ask AI Career &amp; Interview Coach</h3>
+          </div>
+          <div class="form-group">
+            <label for="ai-coach-input">Ask any interview question or paste your draft answer for feedback</label>
+            <textarea id="ai-coach-input" rows="3" placeholder="e.g. How should I answer 'Tell me about a challenging bug you solved' for a software intern interview?"></textarea>
+          </div>
+          <button type="button" class="btn btn-dark" id="ai-coach-ask-btn">Get AI Coaching Feedback</button>
+          <div id="ai-coach-reply" class="ai-note hidden" style="margin-top:14px;white-space:pre-line"></div>
+        </div>
+      </section>
+
+      <!-- VIEW 6: ADMIN CONTROL PANEL (Admin Only) -->
+      <section id="view-admin" class="view admin-only hidden">
+        <div class="stats-grid">
+          <div class="stat-card">
+            <span class="stat-label">REGISTERED STUDENTS</span>
+            <strong class="stat-value" id="admin-stat-students">0</strong>
+          </div>
+          <div class="stat-card">
+            <span class="stat-label">LIVE OPPORTUNITIES</span>
+            <strong class="stat-value blue" id="admin-stat-opps">0</strong>
+          </div>
+          <div class="stat-card">
+            <span class="stat-label">PLATFORM APPLICATIONS</span>
+            <strong class="stat-value" id="admin-stat-apps">0</strong>
+          </div>
+          <div class="stat-card">
+            <span class="stat-label">TOTAL OFFERS</span>
+            <strong class="stat-value green" id="admin-stat-offers">0</strong>
+          </div>
+        </div>
+
+        <div class="card lavender">
+          <div class="card-header">
+            <h3>Publish New Internship / Placement Drive</h3>
+            <span class="role-pill admin">ADMIN ONLY</span>
+          </div>
+          <form id="admin-add-opp-form" class="form-grid">
+            <div class="form-group">
+              <label for="adm-opp-title">Role Title *</label>
+              <input type="text" id="adm-opp-title" required placeholder="e.g. Cloud Engineering Intern" />
+            </div>
+            <div class="form-group">
+              <label for="adm-opp-company">Company *</label>
+              <input type="text" id="adm-opp-company" required placeholder="e.g. TCS" />
+            </div>
+            <div class="form-group">
+              <label for="adm-opp-type">Type</label>
+              <select id="adm-opp-type">
+                <option value="Internship">Internship</option>
+                <option value="Full-Time">Full-Time</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label for="adm-opp-mode">Work Mode</label>
+              <select id="adm-opp-mode">
+                <option value="Remote">Remote</option>
+                <option value="Hybrid">Hybrid</option>
+                <option value="On-site">On-site</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label for="adm-opp-location">Location</label>
+              <input type="text" id="adm-opp-location" placeholder="e.g. Bengaluru" />
+            </div>
+            <div class="form-group">
+              <label for="adm-opp-stipend">Stipend / CTC</label>
+              <input type="text" id="adm-opp-stipend" placeholder="e.g. ₹40,000 / month" />
+            </div>
+            <div class="form-group">
+              <label for="adm-opp-deadline">Deadline</label>
+              <input type="date" id="adm-opp-deadline" />
+            </div>
+            <div class="form-group">
+              <label for="adm-opp-skills">Required Skills (comma-separated)</label>
+              <input type="text" id="adm-opp-skills" placeholder="e.g. Python, Docker, SQL" />
+            </div>
+            <div class="form-group" style="grid-column: 1 / -1">
+              <label for="adm-opp-desc">Description</label>
+              <input type="text" id="adm-opp-desc" placeholder="Brief role summary for students..." />
+            </div>
+            <div class="form-group form-submit-wrap">
+              <button type="submit" class="btn btn-dark">Publish Opportunity</button>
+            </div>
+          </form>
+        </div>
+
+        <div class="dashboard-grid">
+          <div class="card">
+            <div class="card-header">
+              <h3>Manage Published Opportunities</h3>
+            </div>
+            <div class="table-wrap">
+              <table>
+                <thead>
+                  <tr>
+                    <th>Role</th>
+                    <th>Company</th>
+                    <th>Type</th>
+                    <th>Deadline</th>
+                    <th>Action</th>
+                  </tr>
+                </thead>
+                <tbody id="admin-opps-tbody"></tbody>
+              </table>
+            </div>
+          </div>
+
+          <div class="card">
+            <div class="card-header">
+              <h3>Student Directory (Privacy-Safe)</h3>
+            </div>
+            <div class="table-wrap">
+              <table>
+                <thead>
+                  <tr>
+                    <th>Name</th>
+                    <th>Email</th>
+                    <th>Branch / Year</th>
+                    <th>Apps</th>
+                    <th>Access</th>
+                  </tr>
+                </thead>
+                <tbody id="admin-students-tbody"></tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="tcs-footer">
+      <div class="tcs-container tcs-footer-inner">
+        <div class="tcs-brand">
+          <span class="tcs-logo-mark">IT</span>
+          <span class="tcs-wordmark">InternTrack AI</span>
+        </div>
+        <span>© 2026 InternTrack AI — Intelligent Internship and Placement Tracker</span>
+      </div>
+    </footer>
+
+    <!-- Floating AI Assistant Widget (TCS-style FAB + Chat Drawer) -->
+    <button type="button" id="ai-fab" class="ai-fab" aria-label="Open InternTrack AI Assistant">
+      🤖 <span>AI Assistant</span>
+    </button>
+
+    <aside id="ai-drawer" class="ai-drawer hidden" aria-label="InternTrack AI Assistant">
+      <div class="ai-drawer-header">
+        <div>
+          <strong>InternTrack AI Assistant</strong>
+          <span>Career, Resume &amp; App Help</span>
+        </div>
+        <button type="button" id="ai-drawer-close" class="ai-drawer-close" aria-label="Close">✕</button>
+      </div>
+      <div id="ai-chat-messages" class="ai-chat-messages">
+        <div class="ai-msg bot">
+          Hi! I'm your InternTrack AI Assistant. Ask me about your deadlines, ATS resume score, Resume/CV builder, or interview prep!
+        </div>
+      </div>
+      <div class="ai-quick-prompts">
+        <button type="button" class="tag-btn ai-quick-chip" data-q="Check my upcoming deadlines">⏰ My Deadlines</button>
+        <button type="button" class="tag-btn ai-quick-chip" data-q="How do I build and export my CV?">📄 Build CV</button>
+        <button type="button" class="tag-btn ai-quick-chip" data-q="How do I improve my ATS score?">🎯 ATS Tips</button>
+      </div>
+      <form id="ai-chat-form" class="ai-chat-form">
+        <input type="text" id="ai-chat-input" placeholder="Ask anything..." autocomplete="off" required />
+        <button type="submit" class="btn btn-dark btn-sm">Send</button>
+      </form>
+    </aside>
+  </div>
+
+  <div id="toast" class="toast hidden"></div>
+  <script src="/app.js?v=6"></script>
+</body>
+</html>

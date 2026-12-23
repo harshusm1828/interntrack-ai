@@ -1,0 +1,17 @@
+{
+  "name": "interntrack-ai",
+  "version": "1.0.0",
+  "description": "InternTrack AI - Smart Internship & Job Finder, ATS Resume Analyzer, and Application Tracker for Students",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "keywords": [
+    "internship",
+    "jobs",
+    "ai",
+    "student",
+    "mini-project"
+  ],
+  "license": "MIT"
+}

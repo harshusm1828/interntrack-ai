@@ -1,0 +1,57 @@
+[
+  {
+    "id": "user-admin",
+    "name": "Placement Admin",
+    "email": "admin@interntrack.ai",
+    "role": "admin",
+    "branch": "Placement Cell",
+    "year": "Admin",
+    "active": true,
+    "passwordHash": "b66987393eac7df11becea2bf7e0e506:1046b38f403ffa2a00bd0efe1c270f5f0cac684d682cb3f8b480f7db19ab056a1fa5b84f8410b625df62745dbb189bb59405c1ea849ca12f5040ce0f2e7dc0bc",
+    "createdAt": "2026-12-03T10:05:31.631Z"
+  },
+  {
+    "id": "user-student-1",
+    "name": "Aarav Sharma",
+    "email": "student@interntrack.ai",
+    "role": "student",
+    "branch": "Computer Science",
+    "year": "3rd Year",
+    "active": true,
+    "passwordHash": "4e2b46dd310f7768da1c38977271a113:2d6acdf389ecff6a66464e7146771393a890346f3ab7698a3863b3cedc17d4f3603c5b41d3c295983cc5dd359817fe10d6f298ace5d6e8591f5db35a2debbba8",
+    "createdAt": "2026-12-03T10:05:31.692Z"
+  },
+  {
+    "id": "user-1796293360665",
+    "name": "Harshith s m",
+    "email": "harshusm18@gmail.com",
+    "role": "student",
+    "branch": "CSE",
+    "year": "3rd Year",
+    "active": true,
+    "passwordHash": "4c18def816a43dbf03dd58877da15198:aefa924319acd055604b6346e39e8929c49a8b1756eee15fbf26be95cfc3b8c1e58753b4cd2c47438c10013ec57b7b892f2fc982f8a26a400b927050f008b750",
+    "createdAt": "2026-12-03T10:22:40.771Z"
+  },
+  {
+    "id": "user-1797959174636",
+    "name": "Aryan Shetty",
+    "email": "aryan30.shetty@gmail.com",
+    "role": "student",
+    "branch": "Cse",
+    "year": "3rd Year",
+    "active": true,
+    "passwordHash": "75e44d3d2dcf475b32807153d8e148ce:613f49830e0b887d925ba633d060bf01c91c197fa8a7bd12286e1ce0416e45a64bc9f87543be9699d51de19105556545f982c81f6cc490694674220fe2974768",
+    "createdAt": "2026-12-22T17:06:14.762Z"
+  },
+  {
+    "id": "user-1797966147689",
+    "name": "Siri BK",
+    "email": "siribk2330@gmail.com",
+    "role": "student",
+    "branch": "CSE",
+    "year": "3rd Year",
+    "active": true,
+    "passwordHash": "9c244f97b9dad04205d31b89dd22b442:3c05806dd2912ba90a98422556dc390319ebd67d05933b0c87c4a23f5496e98293902890502da7d953bffd355cde1d146989f10c7e156b819ff411105cc219bc",
+    "createdAt": "2026-12-22T19:02:27.798Z"
+  }
+]
