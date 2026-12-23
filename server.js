@@ -69,6 +69,7 @@ const USERS_FILE = path.join(DATA_DIR, 'users.json');
 const SESSIONS_FILE = path.join(DATA_DIR, 'sessions.json');
 const SESSION_COOKIE = 'it_session';
 const SESSION_TTL_MS = 24 * 60 * 60 * 1000;
+const SESSION_SECRET = process.env.SESSION_SECRET || 'interntrack-ai-session-secret-2026';
 
 const MIME_TYPES = {
   '.html': 'text/html; charset=utf-8',
@@ -512,42 +513,53 @@ function parseCookies(req) {
   return cookies;
 }
 
-function createSession(userId) {
-  const sessions = readJson(SESSIONS_FILE, {});
-  const token = crypto.randomBytes(32).toString('hex');
-  const now = Date.now();
-  // Prune expired sessions
-  for (const [k, v] of Object.entries(sessions)) {
-    if (!v || v.expiresAt < now) delete sessions[k];
-  }
-  sessions[token] = { userId, expiresAt: now + SESSION_TTL_MS };
-  writeJson(SESSIONS_FILE, sessions);
-  return token;
+function signSessionPayload(user) {
+  const payloadObj = {
+    ...sanitizeUser(user),
+    exp: Date.now() + SESSION_TTL_MS
+  };
+  const payloadB64 = Buffer.from(JSON.stringify(payloadObj), 'utf-8').toString('base64url');
+  const sig = crypto.createHmac('sha256', SESSION_SECRET).update(payloadB64).digest('base64url');
+  return `${payloadB64}.${sig}`;
 }
 
-function destroySession(token) {
-  if (!token) return;
-  const sessions = readJson(SESSIONS_FILE, {});
-  if (sessions[token]) {
-    delete sessions[token];
-    writeJson(SESSIONS_FILE, sessions);
-  }
+function createSession(user) {
+  return signSessionPayload(user);
+}
+
+function destroySession() {
+  // Stateless signed cookie is cleared via Set-Cookie Max-Age=0
 }
 
 function getAuthenticatedUser(req) {
   const cookies = parseCookies(req);
   const token = cookies[SESSION_COOKIE];
-  if (!token) return null;
+  if (!token || !token.includes('.')) return null;
 
-  const sessions = readJson(SESSIONS_FILE, {});
-  const session = sessions[token];
-  if (!session || session.expiresAt < Date.now()) {
+  const [payloadB64, sig] = token.split('.');
+  const expectedSig = crypto.createHmac('sha256', SESSION_SECRET).update(payloadB64).digest('base64url');
+  const sigBuf = Buffer.from(sig);
+  const expBuf = Buffer.from(expectedSig);
+  if (sigBuf.length !== expBuf.length || !crypto.timingSafeEqual(sigBuf, expBuf)) {
     return null;
   }
+
+  let parsed;
+  try {
+    parsed = JSON.parse(Buffer.from(payloadB64, 'base64url').toString('utf-8'));
+  } catch {
+    return null;
+  }
+  if (!parsed || parsed.exp < Date.now()) return null;
+
   const users = readJson(USERS_FILE, []);
-  const user = users.find((u) => u.id === session.userId);
-  if (!user || user.active === false) return null;
-  return user;
+  const user = users.find((u) => u.id === parsed.id);
+  if (user) {
+    if (user.active === false) return null;
+    return user;
+  }
+  // Fallback to signed token claims if serverless instance cold-started
+  return parsed.active === false ? null : parsed;
 }
 
 function sendJson(res, statusCode, payload, extraHeaders = {}) {
@@ -737,8 +749,9 @@ function serveStaticFile(reqPath, res) {
 }
 
 const requestHandler = async (req, res) => {
-  const urlObj = new URL(req.url, `http://${req.headers.host}`);
-  const pathname = urlObj.pathname;
+  const urlObj = new URL(req.url, `http://${req.headers.host || 'localhost'}`);
+  const rewrittenPath = urlObj.searchParams.get('__path');
+  const pathname = rewrittenPath ? `/api/${rewrittenPath}` : urlObj.pathname;
 
   try {
     // -------------------- AUTH ROUTES --------------------
@@ -773,12 +786,13 @@ const requestHandler = async (req, res) => {
       users.push(newUser);
       writeJson(USERS_FILE, users);
 
-      const token = createSession(newUser.id);
+      const token = createSession(newUser);
+      const secureFlag = process.env.VERCEL ? '; Secure' : '';
       return sendJson(
         res,
         201,
         { user: sanitizeUser(newUser) },
-        { 'Set-Cookie': `${SESSION_COOKIE}=${token}; HttpOnly; SameSite=Lax; Path=/; Max-Age=86400` }
+        { 'Set-Cookie': `${SESSION_COOKIE}=${token}; HttpOnly; SameSite=Lax; Path=/; Max-Age=86400${secureFlag}` }
       );
     }
 
@@ -796,12 +810,13 @@ const requestHandler = async (req, res) => {
         return sendJson(res, 403, { error: 'Your account has been deactivated by the administrator.' });
       }
 
-      const token = createSession(user.id);
+      const token = createSession(user);
+      const secureFlag = process.env.VERCEL ? '; Secure' : '';
       return sendJson(
         res,
         200,
         { user: sanitizeUser(user) },
-        { 'Set-Cookie': `${SESSION_COOKIE}=${token}; HttpOnly; SameSite=Lax; Path=/; Max-Age=86400` }
+        { 'Set-Cookie': `${SESSION_COOKIE}=${token}; HttpOnly; SameSite=Lax; Path=/; Max-Age=86400${secureFlag}` }
       );
     }
 

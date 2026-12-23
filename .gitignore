@@ -1,3 +1,6 @@
 .env
 data/sessions.json
 node_modules/
+
+.vercel
+.env*
